@@ -1,0 +1,33 @@
+#
+# TWRP / OrangeFox partition flags for Xiaomi Redmi Turbo 4 / POCO X7 Pro (rodin / MT6899)
+# Verified against live /dev/block/by-name/* and blockdev --getsize64 on 24129RT7CC.
+#
+
+# Mount point       fstype  device                                      flags
+/boot               emmc    /dev/block/by-name/boot                     flags=display="Boot";slotselect;backup=1;flashimg=1
+/init_boot          emmc    /dev/block/by-name/init_boot                flags=display="Init Boot";slotselect;backup=1;flashimg=1
+/vendor_boot        emmc    /dev/block/by-name/vendor_boot              flags=display="Vendor Boot (Recovery)";slotselect;backup=1;flashimg=1
+/dtbo               emmc    /dev/block/by-name/dtbo                     flags=display="DTBO";slotselect;backup=1;flashimg=1
+/vbmeta             emmc    /dev/block/by-name/vbmeta                   flags=display="VBMeta";slotselect;backup=1;flashimg=1
+/vbmeta_system      emmc    /dev/block/by-name/vbmeta_system            flags=display="VBMeta System";slotselect;backup=1;flashimg=1
+/vbmeta_vendor      emmc    /dev/block/by-name/vbmeta_vendor            flags=display="VBMeta Vendor";slotselect;backup=1;flashimg=1
+
+/metadata           f2fs    /dev/block/by-name/metadata                 flags=display="Metadata";backup=1;wipeingui
+/data               f2fs    /dev/block/by-name/userdata                 flags=display="Data";fileencryption=aes-256-xts:aes-256-cts:v2+inlinecrypt_optimized;keydirectory=/metadata/vold/metadata_encryption;metadata_encryption=aes-256-xts
+/cache              ext4    /dev/block/by-name/rescue                   flags=display="Rescue / Cache";wipeingui
+
+# Critical calibration / IMEI / security partitions (backup-only — NEVER wipe!)
+/persist            ext4    /dev/block/by-name/persist                  flags=display="Persist";backup=1;mounttodecrypt
+/persist_image      emmc    /dev/block/by-name/persist                  flags=display="Persist Image";backup=1;flashimg=1
+/nvram              emmc    /dev/block/by-name/nvram                    flags=display="NVRAM (IMEI)";backup=1
+/nvdata             ext4    /dev/block/by-name/nvdata                   flags=display="NVData";backup=1
+/nvcfg              ext4    /dev/block/by-name/nvcfg                    flags=display="NVCfg";backup=1
+/protect_f          ext4    /dev/block/by-name/protect1                 flags=display="Protect1";backup=1
+/protect_s          ext4    /dev/block/by-name/protect2                 flags=display="Protect2";backup=1
+/proinfo            emmc    /dev/block/by-name/proinfo                  flags=display="Proinfo";backup=1
+/misc               emmc    /dev/block/by-name/misc                     flags=display="Misc"
+/logo               emmc    /dev/block/by-name/logo                     flags=display="Boot Logo";slotselect;backup=1;flashimg=1
+/modem              emmc    /dev/block/by-name/modem                    flags=display="Modem";slotselect;backup=1
+
+# External USB OTG
+/usb_otg            vfat    /dev/block/sdd1 /dev/block/sdd              flags=display="USB OTG";storage;wipeingui;removable;fsflags="utf8"

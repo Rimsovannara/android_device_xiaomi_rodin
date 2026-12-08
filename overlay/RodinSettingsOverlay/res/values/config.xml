@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <bool name="config_show_smooth_display">true</bool>
+    <bool name="config_show_refresh_rate_controls">true</bool>
+    <bool name="config_show_touch_sensitivity">true</bool>
+    <bool name="config_vibration_supports_multiple_intensities">true</bool>
+    <integer-array name="config_udfps_enroll_stage_thresholds" translatable="false">
+        <item>1</item>
+        <item>5</item>
+        <item>10</item>
+    </integer-array>
+</resources>

@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_static {
+    name: "libinit_rodin",
+    srcs: ["init_rodin.cpp"],
+    include_dirs: ["system/core/init"],
+    shared_libs: ["libbase"],
+    recovery_available: true,
+}

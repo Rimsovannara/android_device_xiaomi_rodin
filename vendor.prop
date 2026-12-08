@@ -1,0 +1,165 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Vendor & ODM properties for Xiaomi Redmi Turbo 4 / POCO X7 Pro (rodin / MT6899)
+# All values verified against live /vendor/build.prop and /odm/etc/build.prop
+#
+
+# SoC & Platform Identity
+ro.soc.manufacturer=Mediatek
+ro.soc.model=MT6899
+ro.vendor.mediatek.platform=MT6899
+ro.vendor.mediatek.version.branch=alps-mp-v0.mp1.tc8sp2
+ro.vendor.mediatek.version.release=alps-mp-v0.mp1.tc8sp2-V1
+ro.vendor.mgk_name=mgk_64_k66
+ro.vendor.mgvi_name=mgvi_64_64only_armv82
+ro.vendor.mtk_f2fs_enable=1
+ro.vendor.mtk_emmc_support=1
+ro.vendor.mtk_prefer_64bit_proc=1
+ro.vendor.mtk_mitee_support=1
+ro.vendor.mtk_tee_gp_support=1
+ro.hardware.gatekeeper=mitee
+ro.hardware.consumerir=common
+
+# Virtual A/B & Userspace Snapshots
+ro.virtual_ab.enabled=true
+ro.virtual_ab.compression.enabled=true
+ro.virtual_ab.compression.xor.enabled=true
+ro.virtual_ab.compression.threads=true
+ro.virtual_ab.userspace.snapshots.enabled=true
+ro.virtual_ab.io_uring.enabled=true
+ro.virtual_ab.batch_writes=true
+
+# Graphics (ARM Mali-G720 MC7 + MEOW EGL + Vulkan 1.3 + OpenGL ES 3.2)
+ro.opengles.version=196610
+ro.hardware.egl=meow
+ro.hardware.vulkan=mali
+ro.hardware.gralloc=common
+ro.hardware.hwcomposer=mtk_common
+ro.vendor.composer_version=3.3
+ro.gfx.driver.0=com.mediatek.mt6899.gamedriver
+graphics.gpu.profiler.support=true
+ro.vendor.afbc.enable=3
+ro.vendor.hdr10plus.enable=1
+ro.vendor.mtk.gpu.service=1
+ro.vendor.mtk.gpu.game_memc=1
+
+# Display Panel (MTK PQ / AAL / DRE / Silky Brightness — ODM panel flags live in odm.prop)
+ro.vendor.mtk_aod_support=1
+ro.vendor.mtk_aal_support=1
+ro.vendor.mtk_dre30_support=1
+ro.vendor.mtk_blulight_def_support=1
+ro.vendor.mtk_pq_support=2
+ro.vendor.mtk_pq_color_mode=3
+ro.vendor.mtk_backlight_hwc_support=1
+ro.vendor.pq.mtk_mmlpq_support=1
+ro.vendor.mml.mtk_mml_support=1
+ro.vendor.pq.mtk_silky_brigtness_support=2
+persist.vendor.EnableP3ColorSpace=1
+debug.mediatek.disp_decompress=1
+ro.vendor.mtk_ovl_bringup=0
+
+# Biometrics — Goodix Optical UDFPS (verified: 504,2332 | 210x210)
+ro.hardware.fp.fod=true
+ro.hardware.fp.fod.location=low
+ro.hardware.fp.fod.touch.ctl.version=2.0
+ro.hardware.fp.halworkmode=true
+ro.hardware.fp.mievent=true
+persist.vendor.sys.fp.expolevel=0x88
+persist.vendor.sys.fp.fod.location.X_Y=504,2332
+persist.vendor.sys.fp.fod.size.width_height=210,210
+persist.vendor.sys.fp.fp_anti_mistouch=true
+persist.vendor.sys.fp.fod.optimize=true
+
+# Audio (Stereo SmartPA fs19xx, Dolby Atmos DAX3, USB Offload, Ultrasound Prox)
+ro.vendor.audio.spk.stereo=true
+ro.vendor.mtk_hifiaudio_support=1
+ro.vendor.audio.dolby.dax.support=true
+ro.vendor.audio.dolby.dax.version=DAX3_3.12.0.8_r1
+ro.vendor.dolby.dax.version=DAX3_3.12.0.8_r1
+ro.vendor.audio.dolby.vision.support=true
+ro.vendor.audio.us.proximity=true
+ro.vendor.audio.us.proximity_waitfornegative_feature=true
+ro.vendor.audio.media.volume.steps=30
+ro.vendor.audio.media_vol_stepless=30
+ro.vendor.audio.spatializer.support.speaker=true
+audio.offload.video=true
+audio.offload.min.duration.secs=30
+audio.deep_buffer.media=true
+persist.vendor.audio.usb.offload=true
+persist.vendor.speech.usb.offload=true
+vendor.audio.powerhal.power.dl=true
+vendor.audio.powerhal.power.ul=true
+vendor.audio.usb.super_hifi=true
+vendor.audio.usb.iems.period_us=5000
+vendor.audio.spatializer_enable_stereo=true
+
+# Haptics & NFC (ODM vibrator/SN220T properties live in odm.prop)
+ro.odm.mm.vibrator.sys_f0_path=sys/bus/i2c/drivers/awinic_haptic/1-005a/f0_value
+ro.odm.mm.vibrator.si_sys_f0_path=sys/bus/i2c/drivers/sih_haptic_688X/0-006b/f0_value
+ro.odm.mm.vibrator.aac_sys_f0_path=sys/bus/i2c/drivers/haptic_rt/0-005f/f0_value
+
+# Connectivity — Wi-Fi (Gen4m MT6899 / CONNAC2x), BT, GNSS
+ro.hardware.wlan.vendor=mediatek
+ro.hardware.wlan.chip=mt663x
+ro.hardware.wlan.dbs=1
+ro.vendor.wlan.gen=gen4m_6899
+ro.vendor.wlan.chrdev=wmt_chrdev_wifi_connac2
+ro.vendor.wifi.sap.interface=ap0
+ro.vendor.wifi.sap.concurrent.iface=ap1
+ro.vendor.bt.platform=6899
+ro.vendor.bt.connac3=no
+persist.vendor.bluetooth.leaudio_mode=ums-cg
+vendor.bluetooth.ldac.abr=true
+ro.vendor.gps.chrdev=gps_drv_dl_v051
+ro.vendor.mtk_gps_support=1
+ro.vendor.mtk_agps_app=1
+ro.vendor.fm.platform=connac2x
+
+# Radio / RIL / IMS (5G NR + LTE, MediaTek Fusion RIL / MIPC)
+ro.vendor.mtk_ril_mode=c6m_1rild
+ro.vendor.mtk_mipc_support=1
+ro.vendor.mtk_lte_support=1
+ro.vendor.mtk_md_world_mode_support=1
+ro.vendor.mtk_single_bin_modem_support=1
+ro.vendor.mtk_protocol1_rat_config=N/Lf/Lt/W/G
+ro.vendor.mtk_ps1_rat=N/Lf/Lt/W/G
+ro.vendor.radio.max.multisim=dsds
+persist.vendor.radio.msimmode=dsds
+ro.vendor.md_auto_setup_ims=1
+persist.vendor.ims_support=1
+persist.vendor.mtk_dynamic_ims_switch=1
+persist.vendor.volte_support=1
+persist.vendor.mtk.volte.enable=1
+persist.vendor.vilte_support=1
+persist.vendor.viwifi_support=1
+persist.vendor.mtk_wfc_support=1
+ro.vendor.mtk_sim_hot_swap_common_slot=1
+ro.vendor.mtk_sim_card_onoff=3
+
+# Camera, Video & Widevine L1
+ro.vendor.mtk_camera_app_version=3
+ro.vendor.mtk_cam_security_support=1
+ro.vendor.mtk_sec_video_path_support=1
+ro.vendor.mtk_video_hevc_enc_support=1
+ro.vendor.vt_hevc_support=1
+ro.vendor.mtk_slow_motion_support=1
+ro.vendor.mtk_hdr_video_support=1
+ro.vendor.mtk_wfd_support=1
+ro.vendor.wv.mi_oemcrypto.enable_pro40=true
+ro.netflix.bsp_rev=MT6899-39863-1
+
+# Sensors, Charging & Hypervisor (GenieZone AVF)
+ro.vendor.mtk.sensor.support=yes
+ro.vendor.init.sensor.rc=init.sensor_2_0.rc
+ro.vendor.mtk_fast_charging_support=1
+ro.vendor.mtk_nn_support=1
+ro.vendor.mtk_nn_baseline_support=1
+ro.vendor.mtk_nn_quant_preferred=1
+ro.boot.hypervisor.version=GenieZone
+ro.boot.hypervisor.vm.supported=1
+ro.recovery.usb.vid=18D1
+ro.recovery.usb.adb.pid=D001
+ro.recovery.usb.fastboot.pid=4EE0
+ro.minui.pixel_format=BGRA_8888

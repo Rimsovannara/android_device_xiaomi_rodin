@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+
+     Exact pixel dimensions from live rodin (1220x2712 @ 520 dpi / density 3.25):
+       statusBars frame = [0,0][1220,130]  -> 130px (40dp)
+       rounded corners  = radius 104px     -> 104px (32dp)
+-->
+<resources>
+    <dimen name="status_bar_height_portrait">130px</dimen>
+    <dimen name="status_bar_height_landscape">28dp</dimen>
+    <dimen name="status_bar_height_default">130px</dimen>
+    <dimen name="rounded_corner_radius">104px</dimen>
+    <dimen name="rounded_corner_radius_top">104px</dimen>
+    <dimen name="rounded_corner_radius_bottom">104px</dimen>
+    <dimen name="rounded_corner_content_padding">12dp</dimen>
+</resources>

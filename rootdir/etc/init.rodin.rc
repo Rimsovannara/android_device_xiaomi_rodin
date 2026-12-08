@@ -1,0 +1,43 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Custom ROM bringup init script for Xiaomi Redmi Turbo 4 / POCO X7 Pro (rodin / MT6899)
+# Installed to /vendor/etc/init/init.rodin.rc so Android init loads it automatically.
+# Note: Read-only regional SKU properties (ro.product.*) are overridden in C++ via
+#       init/init_rodin.cpp (libinit_rodin), NOT via init.rc setprop.
+#
+
+on init
+    # Goodix / Xiaomi optical UDFPS & touch device nodes
+    chown system system /dev/goodix_fp
+    chmod 0666 /dev/goodix_fp
+    chown system system /dev/xiaomi-fp
+    chmod 0666 /dev/xiaomi-fp
+
+    # Linear haptics (triple-source: Awinic / SiH / AAC)
+    chown system system /sys/bus/i2c/drivers/awinic_haptic/0-005a/f0_value
+    chown system system /sys/bus/i2c/drivers/sih_haptic_688X/0-006b/f0_value
+    chown system system /sys/bus/i2c/drivers/haptic_rt/0-005f/f0_value
+
+on post-fs-data
+    mkdir /data/vendor/fpc 0770 system system
+    mkdir /data/vendor/goodix 0770 system system
+    mkdir /data/vendor/jiiov 0770 system system
+    mkdir /data/vendor/nfc 0770 nfc nfc
+    mkdir /mnt/vendor/persist/haptics 0755 system system
+
+on boot
+    # Consumer IR (mtk_irtx_pwm)
+    chown system system /dev/lirc0
+    chmod 0660 /dev/lirc0
+
+    # Xiaomi TouchFeature & DisplayFeature
+    chown system system /dev/xiaomi-touch
+    chmod 0666 /dev/xiaomi-touch
+    chown system system /sys/class/drm/card0-DSI-1/disp_param
+    chmod 0664 /sys/class/drm/card0-DSI-1/disp_param
+
+on property:sys.boot_completed=1
+    # Enable ZRAM swap via /vendor/etc/fstab.enableswap (zramsize=100%, swapprio=10)
+    swapon_all /vendor/etc/fstab.enableswap

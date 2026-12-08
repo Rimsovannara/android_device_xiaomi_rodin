@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Device-specific vendor property_contexts for rodin (MT6899).
+#
+
+persist.vendor.sys.fp.          u:object_r:vendor_fp_prop:s0
+ro.hardware.fp.                 u:object_r:vendor_fp_prop:s0
+ro.odm.mm.vibrator.             u:object_r:vendor_vibrator_prop:s0
+ro.vendor.display.              u:object_r:vendor_display_prop:s0
+ro.vendor.localhbm.             u:object_r:vendor_display_prop:s0
+ro.vendor.touchfeature.         u:object_r:vendor_touch_prop:s0
+ro.vendor.se.                   u:object_r:vendor_nfc_prop:s0
+ro.vendor.nfc.                  u:object_r:vendor_nfc_prop:s0

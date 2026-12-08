@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# Device-specific vendor type definitions for rodin (MT6899).
+#
+
+type vendor_goodix_fp_device, dev_type;
+type vendor_xiaomi_touch_device, dev_type;
+
+vendor_internal_prop(vendor_fp_prop)
+vendor_internal_prop(vendor_vibrator_prop)
+vendor_internal_prop(vendor_display_prop)
+vendor_internal_prop(vendor_touch_prop)
+vendor_internal_prop(vendor_nfc_prop)

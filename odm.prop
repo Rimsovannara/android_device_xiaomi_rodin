@@ -1,0 +1,94 @@
+#
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+# ODM properties for Xiaomi Redmi Turbo 4 / POCO X7 Pro (rodin / MT6899)
+# All values verified directly from live /odm/etc/build.prop on 24129RT7CC.
+#
+
+# Pure 64-bit-only zygote
+ro.zygote=zygote64
+ro.logd.size=4M
+
+# Display Panel (1220x2712 AMOLED, Local HBM, Dolby Vision, P3 WCG, MTK PQ AIDL)
+vendor.display.default_resolution=1220,2712
+ro.vendor.display.type=oled
+ro.vendor.display.default_fps=60
+ro.vendor.fps.switch.default=true
+ro.vendor.fps.switch.thermal=true
+ro.vendor.idle_fps=60
+ro.vendor.display.tp_idle_fps=60
+ro.vendor.display.touch.idle.enable=true
+ro.vendor.display.fod_monitor_default_fps=120
+ro.vendor.display.aod_monitor_default_fps=30
+ro.vendor.localhbm.enable=true
+ro.vendor.hbm_backlight.enable=true
+ro.vendor.display.dolbyvision.support=true
+ro.vendor.display.all_modes_support_WCG.enable=true
+ro.vendor.mtk.pq.aidl=true
+ro.vendor.mtk.pq.odm=true
+ro.vendor.display.frame_capture_manager.enable=true
+ro.vendor.display.forceGpuOnHdrExit=true
+ro.vendor.bcbc.enable=true
+ro.vendor.cabc.enable=false
+ro.vendor.gcp.enable=true
+ro.vendor.histogram.enable=1
+sys.displayfeature_hidl=false
+vendor.displayfeature.entry.enable=true
+persist.vendor.dc_backlight.enable=false
+vendor.display.force_tonemapping=1
+
+# Touch Scheduler & TouchFlinger
+ro.vendor.touch.touchscheduler.enable=true
+ro.vendor.touch.touchflinger.enable=true
+
+# NFC & Secure Element (NXP SN220T eSE + HCE + UICC)
+ro.vendor.se.type=eSE,HCE,UICC
+ro.vendor.se.chip.model=SN220T
+ro.vendor.nfc.disable.i2c=false
+ro.vendor.nfc.selectcard=1
+ro.vendor.nfc.repair=1
+ro.vendor.nfc.dispatch_optim=2
+ro.vendor.nfc.debounce_field_on=1
+ro.vendor.nfc.field_on_debounce=800
+ro.gms.dck.eligible_wcc=1
+ro.gms.dck.se_capability=3
+
+# Linear X-Axis Haptics (triple-source: Awinic / SiH / AAC RichTap 1.0, 170 Hz f0)
+ro.odm.mm.vibrator.sys_path=/sys/bus/i2c/drivers/awinic_haptic/0-005a
+ro.odm.mm.vibrator.si_sys_path=/sys/bus/i2c/drivers/sih_haptic_688X/0-006b
+ro.odm.mm.vibrator.aac_sys_path=/sys/bus/i2c/drivers/haptic_rt/0-005f
+ro.odm.mm.vibrator.device_type=ff
+ro.odm.mm.vibrator.diff_f0=1
+ro.odm.mm.vibrator.resonant_frequency=170
+ro.odm.mm.vibrator.lowPowerMode=true
+sys.haptic.motor=linear
+sys.haptic.infinitelevel=true
+sys.haptic.dynamiceffect=true
+sys.haptic.dynamiceffect.richtap=true
+sys.haptic.dynamiceffect.richtap.version=1.0
+sys.haptic.version=2.0
+sys.haptic.BCLMode=true
+
+# Audio / SeaAudio / Dolby Vision / Spatializer
+ro.vendor.seaaudio.model=/odm/etc/TcnRecordmodel_6899_w8a16pcq_np8_0_4_nhwc.minn
+ro.vendor.audio.seaaudio.model=true
+ro.vendor.audio.dolby.vision.support=true
+vendor.audio.useXiaomiSpatializer=true
+audio.spatializer.pose_predictor_type=2
+audio.spatializer.prediction_duration_ms=50
+persist.vendor.audio.effectimplenter=dolby
+persist.vendor.audio.ultrasoundmute.support=true
+
+# Charging & Battery Health (Xiaomi Smart Charge Engine)
+persist.vendor.accelerate.charge=true
+persist.vendor.battery.health=true
+persist.vendor.battery.health.optimise=true
+persist.vendor.doublentc=1
+persist.vendor.low.cutoff=true
+persist.vendor.hightemp.notice=true
+persist.vendor.night.charge=true
+persist.vendor.smart.battMntor.V2=true
+persist.vendor.radio.dynamic_sar=1
+ro.vendor.dynamiccamera.ability_level=2
+ro.vendor.kernel.build=ogki_prebuild

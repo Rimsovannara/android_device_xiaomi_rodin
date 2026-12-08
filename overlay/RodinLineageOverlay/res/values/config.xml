@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- LineageOS fast charging / high touch polling / UDFPS -->
+    <bool name="config_deviceSupportsFastCharging">true</bool>
+    <bool name="config_supportHighTouchPollingRate">true</bool>
+    <bool name="config_proximityCheckOnWake">true</bool>
+    <bool name="config_proximityCheckOnWakeEnabledByDefault">false</bool>
+</resources>
