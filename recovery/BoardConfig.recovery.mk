@@ -11,10 +11,12 @@
 #
 
 # Display & Graphics (1220x2712 AMOLED, cutout height 130px, rounded radius 104px)
+# Verified live sysfs: /sys/class/leds/lcd-backlight/max_brightness = 16383 (14-bit)
 TW_THEME := portrait_hdpi
 TARGET_RECOVERY_PIXEL_FORMAT := BGRA_8888
-TW_DEFAULT_BRIGHTNESS := 1200
-TW_MAX_BRIGHTNESS := 4095
+TW_BRIGHTNESS_PATH := "/sys/class/leds/lcd-backlight/brightness"
+TW_DEFAULT_BRIGHTNESS := 4096
+TW_MAX_BRIGHTNESS := 16383
 TW_SCREEN_BLANK_ON_BOOT := true
 TW_STATUS_ICONS_ALIGN := center
 TW_CUSTOM_CPU_POS := 300

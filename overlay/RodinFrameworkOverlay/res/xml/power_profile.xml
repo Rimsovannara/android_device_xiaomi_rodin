@@ -4,12 +4,12 @@
      SPDX-License-Identifier: Apache-2.0
 
      Power profile for Xiaomi Redmi Turbo 4 / POCO X7 Pro (rodin / MT6899).
-     Verified live hardware values:
+     Verified live hardware values from /sys:
        - Battery design capacity: 6550 mAh (/sys/class/power_supply/battery/charge_full_design=6550000)
-       - CPU clusters (8x ARM Cortex-A725, CPU part 0xd87):
-           Cluster 0 (cpu0-3): 300 MHz - 2100 MHz
-           Cluster 1 (cpu4-6): 400 MHz - 3000 MHz
-           Cluster 2 (cpu7):  1000 MHz - 3250 MHz
+       - Exact CPU OPP tables from /sys/devices/system/cpu/cpu{0,4,7}/cpufreq/scaling_available_frequencies:
+           Cluster 0 (cpu0-3, 19 OPPs):  300 - 2100 MHz (100 MHz steps)
+           Cluster 1 (cpu4-6, 27 OPPs):  400 - 3000 MHz (100 MHz steps)
+           Cluster 2 (cpu7,   24 OPPs): 1000 - 3200 MHz (100 MHz steps) + 3250 MHz
      Note: Per-rail mA consumption coefficients are conservative Dimensity 8400 estimates
            pending hardware power-meter calibration on an unlocked unit.
 -->
@@ -39,63 +39,163 @@
     <item name="modem.controller.voltage">3850</item>
 
     <array name="cpu.clusters.cores">
-        <value>4</value> <!-- cpu0-3: Cortex-A725 efficiency (max 2.10 GHz) -->
-        <value>3</value> <!-- cpu4-6: Cortex-A725 performance (max 3.00 GHz) -->
-        <value>1</value> <!-- cpu7:   Cortex-A725 prime (max 3.25 GHz) -->
+        <value>4</value> <!-- cpu0-3: Cortex-A725 efficiency (300 - 2100 MHz) -->
+        <value>3</value> <!-- cpu4-6: Cortex-A725 performance (400 - 3000 MHz) -->
+        <value>1</value> <!-- cpu7:   Cortex-A725 prime (1000 - 3250 MHz) -->
     </array>
 
     <array name="cpu.core_speeds.cluster0">
         <value>300000</value>
+        <value>400000</value>
+        <value>500000</value>
         <value>600000</value>
+        <value>700000</value>
+        <value>800000</value>
         <value>900000</value>
+        <value>1000000</value>
+        <value>1100000</value>
         <value>1200000</value>
+        <value>1300000</value>
+        <value>1400000</value>
         <value>1500000</value>
+        <value>1600000</value>
+        <value>1700000</value>
         <value>1800000</value>
+        <value>1900000</value>
+        <value>2000000</value>
         <value>2100000</value>
     </array>
     <array name="cpu.core_power.cluster0">
         <value>12</value>
+        <value>15</value>
+        <value>19</value>
         <value>24</value>
+        <value>29</value>
+        <value>34</value>
         <value>40</value>
+        <value>47</value>
+        <value>54</value>
         <value>62</value>
+        <value>71</value>
+        <value>80</value>
         <value>90</value>
+        <value>101</value>
+        <value>113</value>
         <value>125</value>
+        <value>139</value>
+        <value>154</value>
         <value>170</value>
     </array>
 
     <array name="cpu.core_speeds.cluster1">
         <value>400000</value>
+        <value>500000</value>
+        <value>600000</value>
+        <value>700000</value>
+        <value>800000</value>
         <value>900000</value>
+        <value>1000000</value>
+        <value>1100000</value>
+        <value>1200000</value>
+        <value>1300000</value>
         <value>1400000</value>
+        <value>1500000</value>
+        <value>1600000</value>
+        <value>1700000</value>
+        <value>1800000</value>
         <value>1900000</value>
+        <value>2000000</value>
+        <value>2100000</value>
+        <value>2200000</value>
+        <value>2300000</value>
         <value>2400000</value>
+        <value>2500000</value>
+        <value>2600000</value>
         <value>2700000</value>
+        <value>2800000</value>
+        <value>2900000</value>
         <value>3000000</value>
     </array>
     <array name="cpu.core_power.cluster1">
         <value>20</value>
+        <value>24</value>
+        <value>28</value>
+        <value>33</value>
+        <value>39</value>
         <value>45</value>
+        <value>52</value>
+        <value>60</value>
+        <value>68</value>
+        <value>76</value>
         <value>85</value>
+        <value>95</value>
+        <value>106</value>
+        <value>117</value>
+        <value>128</value>
         <value>140</value>
+        <value>154</value>
+        <value>168</value>
+        <value>183</value>
+        <value>199</value>
         <value>215</value>
+        <value>234</value>
+        <value>256</value>
         <value>280</value>
+        <value>305</value>
+        <value>332</value>
         <value>360</value>
     </array>
 
     <array name="cpu.core_speeds.cluster2">
         <value>1000000</value>
+        <value>1100000</value>
+        <value>1200000</value>
+        <value>1300000</value>
+        <value>1400000</value>
+        <value>1500000</value>
         <value>1600000</value>
+        <value>1700000</value>
+        <value>1800000</value>
+        <value>1900000</value>
+        <value>2000000</value>
+        <value>2100000</value>
         <value>2200000</value>
+        <value>2300000</value>
+        <value>2400000</value>
+        <value>2500000</value>
+        <value>2600000</value>
         <value>2700000</value>
+        <value>2800000</value>
+        <value>2900000</value>
         <value>3000000</value>
+        <value>3100000</value>
+        <value>3200000</value>
         <value>3250000</value>
     </array>
     <array name="cpu.core_power.cluster2">
         <value>55</value>
+        <value>63</value>
+        <value>72</value>
+        <value>82</value>
+        <value>92</value>
+        <value>103</value>
         <value>115</value>
+        <value>128</value>
+        <value>141</value>
+        <value>155</value>
+        <value>170</value>
+        <value>185</value>
         <value>200</value>
+        <value>220</value>
+        <value>241</value>
+        <value>263</value>
+        <value>286</value>
         <value>310</value>
+        <value>340</value>
+        <value>374</value>
         <value>410</value>
+        <value>448</value>
+        <value>490</value>
         <value>520</value>
     </array>
 
@@ -107,6 +207,6 @@
     <item name="cpu.cluster_power.cluster2">35</item>
 
     <!-- Verified exact Redmi Turbo 4 (24129RT7CC) Si-C battery design capacity -->
-    <!-- Note: Global/India POCO X7 Pro ships with a 6000 mAh cell (India: 6550 mAh) -->
+    <!-- Note: Global POCO X7 Pro ships with a 6000 mAh cell (India POCO X7 Pro: 6550 mAh) -->
     <item name="battery.capacity">6550</item>
 </device>

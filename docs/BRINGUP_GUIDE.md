@@ -22,7 +22,7 @@ git clone https://github.com/LineageOS/android_device_mediatek_sepolicy_vndr dev
 ### Step 2: Extract Prebuilt Kernel, DTB, DTBO, and Proprietary Blobs
 From a stock `rodin` firmware package (`OS4.0.4.0.XOJCNXM` or matching Android 15 vendor `OS2.0.x` / `OS4.0.x`):
 1. Unpack `payload.bin` (with `payload-dumper-go`) to obtain `boot.img`, `init_boot.img`, `vendor_boot.img`, `dtbo.img`, `vendor.img`, `odm.img`, `vendor_dlkm.img`, `odm_dlkm.img`.
-2. Unpack `boot.img` and `vendor_boot.img` (with `unpack_bootimg`) to extract `Image.gz`, `dtb.img`, and `vendor_boot` ramdisk kernel modules into `device/xiaomi/rodin-kernel/`.
+2. Unpack `boot.img` and `vendor_boot.img` (with `unpack_bootimg`) to extract `Image.lz4` (LZ4-legacy compressed GKI kernel), `dtb.img`, and `vendor_boot` ramdisk kernel modules into `device/xiaomi/rodin-kernel/`.
 3. Uncomment the prebuilt kernel lines in `BoardConfig.mk` (`TARGET_PREBUILT_KERNEL`, `TARGET_PREBUILT_DTB`, `BOARD_PREBUILT_DTBOIMAGE`).
 4. Run the proprietary extractor:
 ```bash

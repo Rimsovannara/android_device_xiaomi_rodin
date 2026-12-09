@@ -76,13 +76,14 @@ BOARD_MKBOOTIMG_ARGS := \
 BOARD_MKBOOTIMG_INIT_ARGS := \
     --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 
-BOARD_KERNEL_IMAGE_NAME := Image.gz
+BOARD_KERNEL_IMAGE_NAME := Image.lz4
 BOARD_USES_GENERIC_KERNEL_IMAGE := true
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_RAMDISK_USE_LZ4 := true
 
 # Prebuilt kernel/DTB/DTBO layout (populate from stock firmware extraction)
-# TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)-kernel/Image.gz
+# Verified live compression magic: boot_a, init_boot_a, vendor_boot_a all use LZ4 legacy (02 21 4c 18)
+# TARGET_PREBUILT_KERNEL := $(DEVICE_PATH)-kernel/Image.lz4
 # TARGET_PREBUILT_DTB := $(DEVICE_PATH)-kernel/dtb.img
 # BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)-kernel/dtbo.img
 
@@ -251,8 +252,8 @@ DEVICE_MANIFEST_FILE := $(DEVICE_PATH)/configs/vintf/manifest.xml
 DEVICE_MATRIX_FILE := $(DEVICE_PATH)/configs/vintf/compatibility_matrix.xml
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     $(DEVICE_PATH)/configs/vintf/device_framework_matrix.xml \
-    hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml \
-    hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml
+    $(wildcard hardware/mediatek/vintf/mediatek_framework_compatibility_matrix.xml) \
+    $(wildcard hardware/xiaomi/vintf/xiaomi_framework_compatibility_matrix.xml)
 
 # ==============================================================================
 # SELinux

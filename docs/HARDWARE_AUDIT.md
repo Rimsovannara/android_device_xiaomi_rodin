@@ -30,7 +30,7 @@
 
 | Parameter | Verified Live Value |
 | :--- | :--- |
-| **Panel Driver (cmdline)** | `panel-o10-42-02-0a-dsc-vdo` (AMOLED, DSC video mode, Local HBM) |
+| **Panel Driver (cmdline / sysfs)** | `dsi_o10_42_02_0a_dsc_vdo` (`panel-o10-42-02-0a-dsc-vdo`, AMOLED DSC video mode, Local HBM, `/sys/class/leds/lcd-backlight/max_brightness=16383` 14-bit) |
 | **Resolution & Density** | `1220 × 2712` px · `520 dpi` (`density=3.25`, `xDpi/yDpi=445.61404`) |
 | **Refresh Rates** | `[120.0, 90.0, 60.0, 30.0]` Hz (default mode `id=3` = `120 Hz`, HWC AIDL `3.3`) |
 | **HDR & Color Modes** | HDR types `[1, 2, 3, 4]` (**Dolby Vision, HDR10, HLG, HDR10+**), Color modes `[0, 7, 9]`, P3 WCG |
@@ -66,9 +66,9 @@
 
 | Image | Header Ver | Header Size | Page Size | Kernel / Ramdisk / DTB Sizes | Exact Load Addresses & Notes |
 | :--- | :---: | :---: | :---: | :--- | :--- |
-| **`boot_a`** | `4` | `1584` B | `4096` B | `kernel=17,299,611` B · `ramdisk=0` B | Pure GKI 2.0 kernel image |
-| **`init_boot_a`** | `4` | `1584` B | `4096` B | `kernel=0` B · `ramdisk=3,132,681` B | Generic first-stage Android ramdisk |
-| **`vendor_boot_a`** | `4` | `2128` B | `4096` B | `vendor_ramdisk=43,397,137` B · `dtb=444,841` B | `kernel=0x40000000`, `ramdisk=0x66f00000`, `tags=0x47c80000`, `dtb=0x47c80000`; v4 ramdisk table has **2 entries** (platform + recovery, `216` B); cmdline: `bootopt=64S3,32N2,64N2 erofs.reserved_pages=64` |
+| **`boot_a`** | `4` | `1584` B | `4096` B | `kernel=17,299,611` B · `ramdisk=0` B | Pure GKI 2.0 kernel image (`Image.lz4`, LZ4 legacy magic `02 21 4c 18`) |
+| **`init_boot_a`** | `4` | `1584` B | `4096` B | `kernel=0` B · `ramdisk=3,132,681` B | Generic first-stage Android ramdisk (LZ4 legacy magic `02 21 4c 18`) |
+| **`vendor_boot_a`** | `4` | `2128` B | `4096` B | `vendor_ramdisk=43,397,137` B · `dtb=444,841` B | `kernel=0x40000000`, `ramdisk=0x66f00000`, `tags=0x47c80000`, `dtb=0x47c80000`; LZ4 legacy ramdisk (`02 21 4c 18`), v4 table has **2 entries** (platform + recovery, `216` B); cmdline: `bootopt=64S3,32N2,64N2 erofs.reserved_pages=64` |
 
 ---
 
